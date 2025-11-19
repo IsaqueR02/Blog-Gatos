@@ -1,0 +1,211 @@
+/* Variáveis CSS */
+:root {
+  --cor-principal: #065E7C;
+  --cor-secundaria: #FFFFFF;
+  --cor-texto: #1a1a1a;
+  --cor-secundaria-bg: #f9f9f9;
+  --cor-botoes: #065E7C;
+  --cor-botoes-hover: #054a61;
+  --fonte-principal: 'Arial', sans-serif;
+  --fonte-titulo: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --tamanho-padding: 16px;
+  --tamanho-margin: 16px;
+  --largura-maxima: 720px;
+}
+
+/* Reset e base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  background-color: var(--cor-secundaria);
+}
+
+/* Container centralizador */
+.container {
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding-left: var(--tamanho-padding);
+  padding-right: var(--tamanho-padding);
+}
+
+/* Header */
+header {
+  background-color: var(--cor-principal);
+  padding: 8px 0;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Ícone pata do google icons */
+.icon-paw {
+  color: white;
+  font-size: 28px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Barra de pesquisa */
+input[type="search"] {
+  flex-grow: 1;
+  border-radius: 6px;
+  border: none;
+  padding: 8px 12px;
+  font-size: 1rem;
+  outline-offset: 2px;
+  outline-color: transparent;
+  transition: outline-color 0.3s;
+}
+
+input[type="search"]:focus {
+  outline-color: #4ca0d3;
+}
+
+/* Foto perfil */
+.profile img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Main article */
+.main-content {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+/* Imagem principal */
+.post-image {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  max-height: 280px;
+  margin-bottom: 24px;
+}
+
+/* Título artigo */
+.post-title {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+
+/* Botões curtir e não curtir */
+.post-reactions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.post-reactions button {
+  background-color: var(--cor-botoes);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.post-reactions button:hover,
+.post-reactions button:focus {
+  background-color: var(--cor-botoes-hover);
+  outline: none;
+}
+
+/* Texto do artigo */
+.post-text p {
+  margin-bottom: 1rem;
+  word-break: break-word;
+  font-size: 1rem;
+}
+
+/* Artigos relacionados */
+.related-articles {
+  margin-top: 48px;
+}
+
+.related-articles h2 {
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  font-family: var(--fonte-titulo);
+}
+
+/* Cada item relacionado é flex */
+.related-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  align-items: flex-start;
+}
+
+.related-item img {
+  width: 120px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.related-text h3 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  cursor: pointer;
+}
+
+.related-text p {
+  font-size: 0.9rem;
+  color: #444444;
+  line-height: 1.3;
+}
+
+/* Footer */
+footer {
+  background-color: var(--cor-principal);
+  color: white;
+  padding: var(--tamanho-padding) 0;
+  text-align: center;
+}
+footer .container {
+  /* Flexbox para alinhar texto e navegação */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+  .related-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .related-item img {
+    width: 100%;
+    height: auto;
+  }
+
+  header .container,
+  footer .container {
+    flex-direction: column;
+    gap: var(--tamanho-margin);
+  }
+}
